@@ -1,0 +1,34 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/sftp.json
+
+# Backend (Laravel)
+backend/vendor/
+backend/.env
+backend/.env.backup
+backend/.phpunit.result.cache
+backend/storage/*.key
+backend/public/hot
+backend/public/storage
+
+# Admin Website (React + Vite)
+admin_website/node_modules/
+admin_website/dist/
+admin_website/.env
+admin_website/.env.local
+
+# Mobile App (React Native + Expo)
+mobile_app/node_modules/
+mobile_app/.expo/
+mobile_app/dist/
+mobile_app/android/
+mobile_app/ios/
+mobile_app/.env
+mobile_app/.env.local
+mobile_app/*.jks
+mobile_app/*.p8
+mobile_app/*.p12
+mobile_app/*.key
+mobile_app/*.mobileprovision

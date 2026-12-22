@@ -1,0 +1,34 @@
+{
+  "name": "KhataSetu Production FTP",
+  "host": "your-ftp-host.com",
+  "protocol": "ftp",
+  "port": 21,
+  "username": "your-ftp-username",
+  "password": "your-ftp-password",
+  "remotePath": "/public_html/khatasetu",
+  "uploadOnSave": false,
+  "useTempFile": false,
+  "openSsh": false,
+  "passive": true,
+  "ignore": [
+    ".vscode",
+    ".git",
+    ".github",
+    "**/.DS_Store",
+    "**/node_modules",
+    "mobile_app",
+    "backend/tests",
+    "backend/storage/logs",
+    "backend/storage/framework/cache",
+    "backend/storage/framework/sessions",
+    "backend/storage/framework/views",
+    "backend/.env",
+    "admin_website/.env",
+    "admin_website/.env.local"
+  ],
+  "syncOption": {
+    "delete": false,
+    "skipCreate": false,
+    "ignoreExisting": false
+  }
+}

@@ -1,0 +1,28 @@
+<IfModule mod_rewrite.c>
+    Options -MultiViews -Indexes
+    RewriteEngine On
+
+    # Forward Authorization header to PHP for Laravel Sanctum Bearer tokens.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Block direct web access to internal source, config, env, and git files.
+    RewriteRule ^(\.git|\.vscode|\.github|backend/(app|bootstrap|config|database|resources|routes|storage|tests|vendor|\.env|artisan|composer\.(json|lock))|admin_website/(src|node_modules|\.env|package.*\.json)|mobile_app) - [F,L,NC]
+
+    # Route Laravel API and health endpoints to backend/public/index.php.
+    RewriteRule ^(api(/.*)?|up|sanctum/.*)$ backend/public/index.php [L,QSA]
+
+    # Serve uploaded product images cleanly without requiring storage symlinks.
+    RewriteRule ^uploads/(.*)$ backend/public/uploads/$1 [L]
+
+    # Serve built React static assets from admin_website/dist/.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{DOCUMENT_ROOT}/admin_website/dist/$1 -f
+    RewriteRule ^(.*)$ admin_website/dist/$1 [L]
+
+    # Serve React SPA for root "/" and all non-file/non-directory routes.
+    RewriteRule ^$ admin_website/dist/index.html [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ admin_website/dist/index.html [L]
+</IfModule>
