@@ -28,6 +28,7 @@ export interface User {
 
 export interface UpdateProfilePayload {
   name?: string;
+  email?: string;
   phone?: string;
   current_password?: string;
   new_password?: string;

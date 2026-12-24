@@ -102,9 +102,11 @@ export function DashboardLayout({ pageTitle, children }: DashboardLayoutProps) {
           <aside className="relative z-50 flex w-64 flex-col bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-200 px-4 py-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 font-bold text-white">
-                  KS
-                </div>
+                <img
+                  src="/logo.svg"
+                  alt="Khata Setu"
+                  className="h-8 w-8 rounded-lg shadow-xs"
+                />
                 <span className="text-base font-bold text-slate-900">Khata Setu</span>
               </div>
               <button
@@ -124,9 +126,11 @@ export function DashboardLayout({ pageTitle, children }: DashboardLayoutProps) {
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
         <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-            KS
-          </div>
+          <img
+            src="/logo.svg"
+            alt="Khata Setu"
+            className="h-9 w-9 shrink-0 rounded-lg shadow-xs"
+          />
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-slate-900">Khata Setu</p>
             <p className="flex items-center gap-1 truncate text-xs text-slate-500">

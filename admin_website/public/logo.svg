@@ -1,0 +1,40 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="ks-bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F0D2E" />
+      <stop offset="52%" stop-color="#272272" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <radialGradient id="ks-glow-top" cx="18%" cy="14%" r="65%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ks-glow-bot" cx="80%" cy="84%" r="58%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ks-spine" x1="-222" y1="-246" x2="-110" y2="246" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E0E7FF" />
+    </linearGradient>
+    <linearGradient id="ks-upper" x1="-70" y1="22" x2="236" y2="-246" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0E7FF" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="ks-lower" x1="-18" y1="42" x2="238" y2="246" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="224" fill="url(#ks-bg)" />
+  <rect width="1024" height="1024" rx="224" fill="url(#ks-glow-top)" />
+  <rect width="1024" height="1024" rx="224" fill="url(#ks-glow-bot)" />
+  <rect x="8" y="8" width="1008" height="1008" rx="216" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="12" />
+
+  <g transform="translate(512 512) scale(1.04)">
+    <rect x="-222" y="-246" width="112" height="492" rx="34" fill="url(#ks-spine)" />
+    <path d="M -55 -1 L 94 -224 Q 108 -246 134 -246 L 210 -246 Q 236 -246 222 -224 L 72 -1 Q 58 22 32 22 L -44 22 Q -70 22 -55 -1 Z" fill="url(#ks-upper)" />
+    <path d="M -4 64 Q -18 42 8 42 L 82 42 Q 108 42 122 64 L 224 224 Q 238 246 212 246 L 136 246 Q 110 246 96 224 Z" fill="url(#ks-lower)" />
+  </g>
+</svg>

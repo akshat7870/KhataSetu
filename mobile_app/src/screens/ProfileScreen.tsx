@@ -23,6 +23,7 @@ export function ProfileScreen() {
   const { isOnline } = useOfflineSync();
 
   const [nameInput, setNameInput] = useState(user?.name ?? '');
+  const [emailInput, setEmailInput] = useState(user?.email ?? '');
   const [phoneInput, setPhoneInput] = useState(user?.phone ?? '');
   const [currentPasswordInput, setCurrentPasswordInput] = useState('');
   const [newPasswordInput, setNewPasswordInput] = useState('');
@@ -32,8 +33,13 @@ export function ProfileScreen() {
 
   useEffect(() => {
     setNameInput(user?.name ?? '');
+    setEmailInput(user?.email ?? '');
     setPhoneInput(user?.phone ?? '');
   }, [user]);
+
+  const isChangingEmail =
+    emailInput.trim().toLowerCase() !== (user?.email ?? '').trim().toLowerCase();
+  const requiresCurrentPassword = isChangingEmail || newPasswordInput.length > 0;
 
   const handleRefresh = async () => {
     setIsRefreshing(true);
@@ -93,6 +99,24 @@ export function ProfileScreen() {
       return;
     }
 
+    if (!emailInput.trim()) {
+      void showAlert({
+        title: 'Required Field',
+        message: 'Login email ID is required.',
+        variant: 'warning',
+      });
+      return;
+    }
+
+    if (requiresCurrentPassword && !currentPasswordInput) {
+      void showAlert({
+        title: 'Password Required',
+        message: 'Enter your current password to change your email ID or password.',
+        variant: 'warning',
+      });
+      return;
+    }
+
     if (newPasswordInput && newPasswordInput.length < 8) {
       void showAlert({
         title: 'Weak Password',
@@ -106,8 +130,9 @@ export function ProfileScreen() {
     try {
       const updatedUser = await updateUserProfile({
         name: nameInput.trim(),
+        email: isChangingEmail ? emailInput.trim() : undefined,
         phone: phoneInput.trim() || undefined,
-        current_password: newPasswordInput ? currentPasswordInput : undefined,
+        current_password: requiresCurrentPassword ? currentPasswordInput : undefined,
         new_password: newPasswordInput || undefined,
       });
 
@@ -203,6 +228,16 @@ export function ProfileScreen() {
             placeholder="Your full name"
           />
 
+          <Text style={styles.fieldLabel}>Login Email (ID) *</Text>
+          <TextInput
+            value={emailInput}
+            onChangeText={setEmailInput}
+            autoCapitalize="none"
+            keyboardType="email-address"
+            style={styles.fieldInput}
+            placeholder="you@company.com"
+          />
+
           <Text style={styles.fieldLabel}>Phone</Text>
           <TextInput
             value={phoneInput}
@@ -214,15 +249,17 @@ export function ProfileScreen() {
 
           <View style={styles.divider} />
 
-          <Text style={styles.sectionTitle}>Change Password (Optional)</Text>
+          <Text style={styles.sectionTitle}>Security (Email / Password)</Text>
 
-          <Text style={styles.fieldLabel}>Current Password</Text>
+          <Text style={styles.fieldLabel}>
+            Current Password {requiresCurrentPassword ? '*' : ''}
+          </Text>
           <TextInput
             value={currentPasswordInput}
             onChangeText={setCurrentPasswordInput}
             secureTextEntry
             style={styles.fieldInput}
-            placeholder="Enter current password"
+            placeholder="Required to change email or password"
           />
 
           <Text style={styles.fieldLabel}>New Password</Text>

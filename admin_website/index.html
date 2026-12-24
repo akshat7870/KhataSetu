@@ -3,10 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="alternate icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <title>Khata Setu - Cloud Billing & GST Accounting</title>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
-    <div id="root"></div>
+    <div id="root">
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#0B0A22 0%,#171444 50%,#0F172A 100%);color:#fff;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:24px;">
+        <img src="/logo.svg" alt="Khata Setu" style="width:72px;height:72px;border-radius:18px;box-shadow:0 20px 45px rgba(15,13,46,0.6);" />
+        <div style="margin-top:18px;font-size:22px;font-weight:700;letter-spacing:-0.02em;">Khata Setu</div>
+        <div style="margin-top:4px;font-size:11px;letter-spacing:0.18em;color:rgba(199,210,254,0.8);text-transform:uppercase;">Billing &middot; Inventory &middot; GST</div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

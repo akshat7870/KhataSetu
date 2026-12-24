@@ -103,4 +103,45 @@ class ProfilePresenceAndCostSecurityTest extends TestCase
 
         $this->assertNotNull($staffUser->fresh()->last_seen_at);
     }
+
+    public function test_admin_can_change_login_email_and_password_only_with_current_password(): void
+    {
+        $company = Company::factory()->create();
+        $otherUser = User::factory()->create([
+            'company_id' => $company->id,
+            'email' => 'taken@khatasetu.local',
+        ]);
+        $adminUser = User::factory()->admin()->create([
+            'company_id' => $company->id,
+            'email' => 'old-admin@khatasetu.local',
+            'password' => 'OldAdmin@123',
+        ]);
+        $token = $adminUser->createToken('admin')->plainTextToken;
+
+        $this->withToken($token)->putJson('/api/profile', [
+            'email' => 'new-admin@khatasetu.local',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['current_password']);
+
+        $this->withToken($token)->putJson('/api/profile', [
+            'email' => $otherUser->email,
+            'current_password' => 'OldAdmin@123',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['email']);
+
+        $this->withToken($token)->putJson('/api/profile', [
+            'email' => 'New-Admin@KhataSetu.local',
+            'current_password' => 'OldAdmin@123',
+            'new_password' => 'NewAdmin@456',
+        ])
+            ->assertOk()
+            ->assertJsonPath('user.email', 'new-admin@khatasetu.local');
+
+        $this->postJson('/api/login', [
+            'email' => 'new-admin@khatasetu.local',
+            'password' => 'NewAdmin@456',
+        ])->assertOk();
+    }
 }

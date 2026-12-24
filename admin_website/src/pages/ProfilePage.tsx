@@ -11,6 +11,7 @@ export function ProfilePage() {
   const { showToast } = useDialog();
 
   const [name, setName] = useState(user?.name ?? '');
+  const [email, setEmail] = useState(user?.email ?? '');
   const [phone, setPhone] = useState(user?.phone ?? '');
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -19,18 +20,29 @@ export function ProfilePage() {
 
   useEffect(() => {
     setName(user?.name ?? '');
+    setEmail(user?.email ?? '');
     setPhone(user?.phone ?? '');
   }, [user]);
 
+  const isChangingEmail =
+    email.trim().toLowerCase() !== (user?.email ?? '').trim().toLowerCase();
+  const requiresCurrentPassword = isChangingEmail || newPassword.length > 0;
+
   const handleSaveProfile = async (event: FormEvent) => {
     event.preventDefault();
+    if (requiresCurrentPassword && !currentPassword) {
+      showToast('Enter your current password to change email ID or password.', 'warning');
+      return;
+    }
+
     setIsSavingProfile(true);
 
     try {
       const updated = await updateUserProfile({
         name: name.trim(),
+        email: isChangingEmail ? email.trim() : undefined,
         phone: phone.trim() || undefined,
-        current_password: newPassword ? currentPassword : undefined,
+        current_password: requiresCurrentPassword ? currentPassword : undefined,
         new_password: newPassword || undefined,
       });
 
@@ -127,6 +139,19 @@ export function ProfilePage() {
             </div>
 
             <div>
+              <label className="block text-xs font-semibold text-slate-700 uppercase">
+                Login Email (ID)
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase">Phone</label>
               <input
                 type="tel"
@@ -139,13 +164,14 @@ export function ProfilePage() {
             <div className="grid grid-cols-1 gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 uppercase">
-                  Current Password
+                  Current Password {requiresCurrentPassword ? '*' : ''}
                 </label>
                 <input
                   type="password"
+                  required={requiresCurrentPassword}
                   value={currentPassword}
                   onChange={(event) => setCurrentPassword(event.target.value)}
-                  placeholder="Only if changing password"
+                  placeholder="Required to change email or password"
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
                 />
               </div>

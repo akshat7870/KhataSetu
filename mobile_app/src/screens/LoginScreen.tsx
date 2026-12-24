@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
@@ -50,9 +51,11 @@ export function LoginScreen() {
     >
       <View style={styles.card}>
         <View style={styles.brandRow}>
-          <View style={styles.logoBox}>
-            <Text style={styles.logoText}>KS</Text>
-          </View>
+          <Image
+            source={require('../../assets/icon.png')}
+            style={styles.logoImage}
+            accessibilityLabel="Khata Setu logo"
+          />
           <View>
             <Text style={styles.title}>Khata Setu</Text>
             <Text style={styles.subtitle}>Mobile POS & Cloud Accounting</Text>
@@ -118,18 +121,10 @@ const styles = StyleSheet.create({
     gap: 12,
     marginBottom: 24,
   },
-  logoBox: {
-    width: 44,
-    height: 44,
+  logoImage: {
+    width: 48,
+    height: 48,
     borderRadius: 12,
-    backgroundColor: '#4F46E5',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  logoText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '800',
   },
   title: {
     fontSize: 20,

@@ -80,24 +80,37 @@ class AuthService
 
     public function updateProfile(User $authenticatedUser, array $payload): User
     {
-        if (! empty($payload['new_password'])) {
+        $normalizedNewEmail = array_key_exists('email', $payload)
+            ? strtolower(trim((string) $payload['email']))
+            : null;
+        $isChangingEmail = $normalizedNewEmail !== null
+            && $normalizedNewEmail !== strtolower($authenticatedUser->email);
+        $isChangingPassword = ! empty($payload['new_password']);
+
+        if ($isChangingEmail || $isChangingPassword) {
             if (! Hash::check((string) ($payload['current_password'] ?? ''), $authenticatedUser->password)) {
                 throw ValidationException::withMessages([
                     'current_password' => ['Your current password is incorrect.'],
                 ]);
             }
-
-            $authenticatedUser->password = $payload['new_password'];
         }
 
-        $previousDetails = $authenticatedUser->only(['name', 'phone']);
+        $previousDetails = $authenticatedUser->only(['name', 'email', 'phone']);
 
         if (array_key_exists('name', $payload)) {
             $authenticatedUser->name = $payload['name'];
         }
 
+        if ($isChangingEmail && $normalizedNewEmail !== null) {
+            $authenticatedUser->email = $normalizedNewEmail;
+        }
+
         if (array_key_exists('phone', $payload)) {
             $authenticatedUser->phone = $payload['phone'];
+        }
+
+        if ($isChangingPassword) {
+            $authenticatedUser->password = $payload['new_password'];
         }
 
         $authenticatedUser->save();
@@ -106,7 +119,7 @@ class AuthService
             action: 'profile.updated',
             auditable: $authenticatedUser,
             oldValues: $previousDetails,
-            newValues: $authenticatedUser->only(['name', 'phone']),
+            newValues: $authenticatedUser->only(['name', 'email', 'phone']),
             companyId: $authenticatedUser->company_id,
             userId: $authenticatedUser->id
         );

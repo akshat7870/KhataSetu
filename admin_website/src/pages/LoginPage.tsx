@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Lock, Mail, ShieldCheck } from 'lucide-react';
 import { AxiosError } from 'axios';
+import { LoadingScreen } from '../components/LoadingScreen';
 import { useAuth } from '../hooks/useAuth';
 
 export function LoginPage() {
@@ -13,7 +14,11 @@ export function LoginPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  if (!isLoading && isAuthenticated) {
+  if (isLoading) {
+    return <LoadingScreen message="Checking your session..." />;
+  }
+
+  if (isAuthenticated) {
     return <Navigate to="/dashboard" replace />;
   }
 
@@ -41,9 +46,11 @@ export function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-white p-8 shadow-2xl">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 font-bold text-white shadow-sm">
-            KS
-          </div>
+          <img
+            src="/logo.svg"
+            alt="Khata Setu"
+            className="h-11 w-11 shrink-0 rounded-xl shadow-md"
+          />
           <div>
             <h1 className="text-xl font-bold text-slate-900">Khata Setu</h1>
             <p className="text-xs text-slate-500">Cloud Billing, Inventory & GST Accounting</p>

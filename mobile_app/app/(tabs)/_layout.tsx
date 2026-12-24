@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect, Tabs } from 'expo-router';
+import { LoadingScreen } from '../../src/components/LoadingScreen';
 import { useAuth } from '../../src/hooks/useAuth';
 
 function resolveIconColor(color: unknown): string {
@@ -9,7 +10,11 @@ function resolveIconColor(color: unknown): string {
 export default function TabsLayout() {
   const { user, isAuthenticated, isLoading, hasRole, hasPermission } = useAuth();
 
-  if (!isLoading && (!isAuthenticated || !user)) {
+  if (isLoading) {
+    return <LoadingScreen message="Loading your workspace..." />;
+  }
+
+  if (!isAuthenticated || !user) {
     return <Redirect href="/login" />;
   }
 
